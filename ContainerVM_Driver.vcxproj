@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NOTE: This project requires Windows Driver Kit (WDK) to be installed.
+  Download here: https://go.microsoft.com/fwlink/?linkid=2196230
+-->
+<Project DefaultTargets="Build" ToolsVersion="12.0"
+    xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <ItemGroup Label="ProjectConfigurations">
+        <ProjectConfiguration Include="Debug|x64">
+            <Configuration>Debug</Configuration>
+            <Platform>x64</Platform>
+        </ProjectConfiguration>
+        <ProjectConfiguration Include="Release|x64">
+            <Configuration>Release</Configuration>
+            <Platform>x64</Platform>
+        </ProjectConfiguration>
+    </ItemGroup>
+    <PropertyGroup Label="Globals">
+        <ProjectGuid>{AABBCCDD-1234-5678-90AB-CDEF12345678}</ProjectGuid>
+        <TemplateGuid>{1bc93793-694f-48fe-9372-81e2b05556fd}</TemplateGuid>
+        <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+        <MinimumVisualStudioVersion>12.0</MinimumVisualStudioVersion>
+        <Configuration>Debug</Configuration>
+        <Platform Condition="'$(Platform)' == ''">x64</Platform>
+        <RootNamespace>ContainerVM</RootNamespace>
+        <DriverType>WDM</DriverType>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.props" />
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+        <TargetVersion>Windows10</TargetVersion>
+        <UseDebugLibraries>true</UseDebugLibraries>
+        <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+        <ConfigurationType>Driver</ConfigurationType>
+        <DriverTargetPlatform>Universal</DriverTargetPlatform>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+        <TargetVersion>Windows10</TargetVersion>
+        <UseDebugLibraries>false</UseDebugLibraries>
+        <PlatformToolset>WindowsKernelModeDriver10.0</PlatformToolset>
+        <ConfigurationType>Driver</ConfigurationType>
+        <DriverTargetPlatform>Universal</DriverTargetPlatform>
+    </PropertyGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+    <PropertyGroup>
+        <OutDir>$(SolutionDir)build_driver\$(Configuration)\</OutDir>
+        <IntDir>$(SolutionDir)build_driver\intermediate\$(Configuration)\</IntDir>
+    </PropertyGroup>
+    <ItemDefinitionGroup>
+        <ClCompile>
+            <WarningLevel>Level3</WarningLevel>
+            <TreatWarningAsError>false</TreatWarningAsError>
+            <Includes>$(ProjectDir)src\include;%(Includes)</Includes>
+        </ClCompile>
+        <Link>
+            <EntryPointSymbol>DriverEntry</EntryPointSymbol>
+        </Link>
+    </ItemDefinitionGroup>
+    <ItemGroup>
+        <ClCompile Include="src\driver.c" />
+        <ClCompile Include="src\vcpu.c" />
+        <ClCompile Include="src\ept.c" />
+        <ClCompile Include="src\vmcs_setup.c" />
+        <ClCompile Include="src\hypervisor.c" />
+        <ClCompile Include="src\handlers.c" />
+        <MASM Include="src\vmx_launch.asm" />
+    </ItemGroup>
+    <ItemGroup>
+        <ClInclude Include="src\include\hypervisor.h" />
+        <ClInclude Include="src\include\vmcs.h" />
+        <ClInclude Include="src\include\ept.h" />
+        <ClInclude Include="src\include\vmx_ops.h" />
+        <ClInclude Include="src\include\msr.h" />
+        <ClInclude Include="src\include\shared_ioctl.h" />
+        <ClInclude Include="src\include\common_types.h" />
+    </ItemGroup>
+    <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+    <Import Project="$(VCTargetsPath)\BuildCustomizations\masm.targets" />
+</Project>

@@ -1,0 +1,44 @@
+# Visual Studio & MSBuild
+.vs/
+*.user
+*.suo
+*.opensdf
+*.sdf
+*.idb
+*.pdb
+*.ilk
+*.aps
+*.ncb
+*.vc.db
+*.sln.docstates
+
+# Build Directories (CMake & Manual)
+build/
+build_msvc/
+build_driver/
+build_manual/
+build_driver_manual/
+out/
+bin/
+obj/
+
+# Compiler Outputs
+*.obj
+*.exe
+*.sys
+*.dll
+*.lib
+*.exp
+*.res
+
+# IDE Specific
+.vscode/
+.idea/
+
+# Logs
+*.log
+*.tlog
+
+# Misc
+*.gemini
+tmp/
